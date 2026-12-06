@@ -288,6 +288,8 @@ class ConfigController extends Controller
             'restaurant_review_reply' => (bool)(isset($settings['restaurant_review_reply']) ? $settings['restaurant_review_reply'] : false),
             'maintenance_mode_data' => count($maintenance_mode_data)>0?$maintenance_mode_data:null,
             'firebase_otp_verification' => (int)(isset($settings['firebase_otp_verification']) ? $settings['firebase_otp_verification'] : 0),
+            'is_mail_active' => (bool)(data_get(Helpers::get_business_settings('mail_config'), 'status', 0)),
+            'is_sms_active' => (bool)(DB::table('addon_settings')->where('settings_type', 'sms_config')->where('is_active', 1)->exists()),
             'centralize_login' => [
                 'manual_login_status' => (int)(isset($settings['manual_login_status']) ? $settings['manual_login_status'] : 0),
                 'otp_login_status' => (int)(isset($settings['otp_login_status']) ? $settings['otp_login_status'] : 0),
